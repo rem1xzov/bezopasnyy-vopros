@@ -1,0 +1,14 @@
+{
+  "name": "bezopasnyy-vopros",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Понятный и безопасный помощник по государственным услугам для людей 60+",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

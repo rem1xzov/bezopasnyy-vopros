@@ -1,0 +1,19 @@
+{
+  "name": "Безопасный вопрос — понятный помощник",
+  "short_name": "Безопасный вопрос",
+  "description": "Понятный помощник по государственным услугам без регистрации. Крупный текст, голос и защита от мошенников.",
+  "lang": "ru",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f1f6f7",
+  "theme_color": "#1c6382",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
