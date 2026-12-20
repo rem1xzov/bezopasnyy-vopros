@@ -15,6 +15,11 @@ node_modules/
 npm-debug.log*
 *.log
 
+# Сборка C#-бэкенда
+backend-csharp/bin/
+backend-csharp/obj/
+*.user
+
 # ОС и редакторы
 .DS_Store
 Thumbs.db

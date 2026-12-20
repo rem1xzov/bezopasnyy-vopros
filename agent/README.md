@@ -28,6 +28,8 @@
 
 Тесты: `tests/agent.test.mjs`.
 
+Те же правила, промпт и адаптер портированы на C# в `backend-csharp/Agent/` (см. `backend-csharp/README.md`). При изменении `policy.js` или `system-prompt.js` внесите те же изменения в C#-версию и прогоните `npm run test:backend`.
+
 ## Быстрый старт
 
 Сервер сам собирает агента из переменных окружения:

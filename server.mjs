@@ -30,6 +30,7 @@ const PUBLIC_FILES = new Map([
   ['/help.html', 'help.html'],
   ['/quiz.html', 'quiz.html'],
   ['/quiz.js', 'quiz.js'],
+  ['/pages.js', 'pages.js'],
   ['/app.js', 'app.js'],
   ['/assistant.js', 'assistant.js'],
   ['/knowledge.js', 'knowledge.js'],
