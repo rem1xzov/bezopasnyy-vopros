@@ -1,5 +1,5 @@
 /**
- * Серверный адаптер DeepSeek V4.1 Flash в JSON-режиме.
+ * Серверный адаптер DeepSeek V4.1 Flash с текстовым транспортом и JSON по промпту.
  *
  * Чат и поиск идут через один API и один ключ DeepSeek. Поиск — это
  * встроенный серверный инструмент deepseek_web_search в Chat Completions:
@@ -68,7 +68,8 @@ async function requestCompletion({
     const body = {
       model,
       messages: [{ role: 'system', content: system }, ...messages],
-      response_format: { type: 'json_object' },
+      // Web tools and high safety require text transport; the prompt still asks for JSON.
+      response_format: { type: 'text' },
       // Ищем в неразмышляющем режиме: так работает обычный веб-поиск DeepSeek.
       thinking: { type: 'disabled' },
       // Для публичного сайта включаем встроенную проверку безопасности.

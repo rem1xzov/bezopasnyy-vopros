@@ -50,7 +50,7 @@ dotnet run --project backend-csharp\BezopasnyyVopros.Backend.csproj -c Release
 | `Agent/AgentService.cs` | Один диалог: политика → модель → очистка ответа, история не длиннее 12 сообщений |
 | `Agent/SafetyPolicy.cs` | Порт `agent/policy.js` и правил распознавания из `assistant.js`: остановка мошенничества, отказы, скрытие личных данных, очистка ссылок и телефонов |
 | `Agent/SystemPrompt.cs` | Системная инструкция модели (порт `agent/system-prompt.js`) |
-| `Agent/DeepSeekClient.cs` | Адаптер DeepSeek: JSON-режим, `thinking: disabled`, `safety_check: high`, встроенный поиск, таймаут 25 секунд |
+| `Agent/DeepSeekClient.cs` | Адаптер DeepSeek: JSON по промпту, `thinking: disabled`, `safety_check: high`, встроенный поиск, таймаут 25 секунд |
 | `smoke-test.mjs` | Интеграционная проверка: сборка, запуск, статика, API, лимиты, `.env`, заглушка DeepSeek |
 | `start.bat` | Быстрый запуск на Windows |
 

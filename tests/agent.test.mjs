@@ -299,7 +299,7 @@ test('не раскрывает ошибку модели и очищает ис
   assert.equal(agent.getHistory().length, 0);
 });
 
-test('DeepSeek-адаптер просит JSON-ответ и передаёт ключ только в заголовке', async () => {
+test('DeepSeek-адаптер использует совместимый текстовый транспорт и передаёт ключ только в заголовке', async () => {
   let captured = null;
   const fetchImpl = async (url, options) => {
     captured = { url, options, body: JSON.parse(options.body) };
@@ -335,7 +335,7 @@ test('DeepSeek-адаптер просит JSON-ответ и передаёт �
   assert.equal(result.usedSearch, false);
   assert.equal(captured.url, 'https://api.deepseek.com/chat/completions');
   assert.equal(captured.body.model, 'deepseek-flash');
-  assert.deepEqual(captured.body.response_format, { type: 'json_object' });
+  assert.deepEqual(captured.body.response_format, { type: 'text' });
   assert.deepEqual(captured.body.thinking, { type: 'disabled' });
   assert.deepEqual(captured.body.safety_check, { level: 'high' });
   assert.equal(captured.body.tools, undefined);
@@ -386,6 +386,8 @@ test('DeepSeek-адаптер включает встроенный поиск �
   assert.equal(requests.length, 1);
   assert.deepEqual(requests[0].tools, [{ type: 'deepseek_web_search' }]);
   assert.deepEqual(requests[0].thinking, { type: 'disabled' });
+  assert.deepEqual(requests[0].response_format, { type: 'text' });
+  assert.deepEqual(requests[0].safety_check, { level: 'high' });
 });
 
 test('DeepSeek-адаптер замечает поиск по usage.server_tool_use.web_search_requests', async () => {

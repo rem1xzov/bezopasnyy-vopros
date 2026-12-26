@@ -119,7 +119,7 @@ dotnet run --project backend-csharp\BezopasnyyVopros.Backend.csproj -c Release
 | `agent/system-prompt.js` | Системная роль и правила агента |
 | `agent/policy.js` | Проверка входящих сообщений, отказы, редакция и проверка ответа |
 | `agent/search.js` | Поисковый интерфейс и фильтр официальных результатов |
-| `agent/deepseek.js` | Адаптер DeepSeek V4.1 Flash в JSON-режиме со встроенным поиском |
+| `agent/deepseek.js` | Адаптер DeepSeek V4.1 Flash с JSON по промпту со встроенным поиском |
 | `agent/index.js` | Оркестратор `createAgent` |
 | `agent/README.md` | Подключение модели и поиска |
 | `backend-csharp/` | Альтернативный бэкенд на C# (ASP.NET Core): `Program.cs`, `DotEnv.cs`, `Agent/*.cs`, `smoke-test.mjs`, `start.bat`, `README.md` |

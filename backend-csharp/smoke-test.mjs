@@ -481,7 +481,7 @@ try {
     assert.equal(sent.body.model, 'deepseek-flash');
     assert.equal(sent.body.stream, false);
     assert.equal(sent.body.temperature, 0.2);
-    assert.deepEqual(sent.body.response_format, { type: 'json_object' });
+    assert.deepEqual(sent.body.response_format, { type: 'text' });
     assert.deepEqual(sent.body.thinking, { type: 'disabled' });
     assert.deepEqual(sent.body.safety_check, { level: 'high' });
     assert.deepEqual(sent.body.tools, [{ type: 'deepseek_web_search' }]);

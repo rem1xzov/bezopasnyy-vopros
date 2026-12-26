@@ -22,7 +22,7 @@
 | `system-prompt.js` | Системная роль, правила для пожилой аудитории, стиль ответа, правила поиска и JSON-формат |
 | `policy.js` | Проверка входящего текста, экстренные ответы, отказы, редакция, проверка ответа модели |
 | `search.js` | Поисковый интерфейс, запрос `site:gosuslugi.ru`, фильтр официальных результатов |
-| `deepseek.js` | Адаптер DeepSeek V4.1 Flash: JSON-режим и встроенный `deepseek_web_search` |
+| `deepseek.js` | Адаптер DeepSeek V4.1 Flash: JSON по промпту и встроенный `deepseek_web_search` |
 | `index.js` | Оркестратор `createAgent`, история в памяти, вызов модели и инструмента |
 | `README.md` | Этот документ |
 
@@ -120,7 +120,7 @@ type GenerateOutput =
     };
 ```
 
-`createDeepSeekModel()` использует OpenAI-совместимый `POST /chat/completions` с `response_format: { type: "json_object" }`, `thinking: { type: "disabled" }` и `safety_check: { level: "high" }`. Системный промпт просит модель вернуть один JSON-объект:
+`createDeepSeekModel()` использует OpenAI-совместимый `POST /chat/completions` с `response_format: { type: "text" }`, `thinking: { type: "disabled" }` и `safety_check: { level: "high" }`. Системный промпт просит модель вернуть один JSON-объект:
 
 ```json
 {"action":"answer","reply":"текст ответа"}
@@ -234,7 +234,7 @@ npm test
 - поведение без модели;
 - отсутствие вызова модели для опасных тем;
 - сброс истории и отсутствие утечки ошибок провайдера;
-- DeepSeek-адаптер, JSON-режим и включение встроенного `deepseek_web_search`.
+- DeepSeek-адаптер, JSON по промпту и включение встроенного `deepseek_web_search`.
 
 ## Перед реальным запуском
 

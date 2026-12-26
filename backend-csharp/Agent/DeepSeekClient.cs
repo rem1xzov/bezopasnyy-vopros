@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 namespace BezopasnyyVopros.Backend.Agent;
 
 /// <summary>
-/// Серверный адаптер DeepSeek в JSON-режиме. Ключ берётся только из
+/// Серверный адаптер DeepSeek с текстовым транспортом и JSON по промпту. Ключ берётся только из
 /// переменной окружения DEEPSEEK_API_KEY и передаётся только в заголовке
 /// Authorization. Запросы и ответы не логируются.
 /// </summary>
@@ -97,7 +97,8 @@ public sealed class DeepSeekClient : IAgentModel, IDisposable
         {
             ["model"] = ModelName,
             ["messages"] = payloadMessages,
-            ["response_format"] = new Dictionary<string, object?> { ["type"] = "json_object" },
+            // Web tools and high safety require text transport; the prompt still asks for JSON.
+            ["response_format"] = new Dictionary<string, object?> { ["type"] = "text" },
             ["thinking"] = new Dictionary<string, object?> { ["type"] = "disabled" },
             ["safety_check"] = new Dictionary<string, object?> { ["level"] = "high" },
             ["temperature"] = 0.2,

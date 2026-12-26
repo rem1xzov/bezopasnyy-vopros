@@ -151,7 +151,7 @@
 | `agent/index.js` | `createAgent()`: оркестратор одного диалога. Проверяет сообщение политикой, при опасности или отказе не вызывает модель, при отсутствии модели отвечает `not_configured`, иначе передаёт модели промпт, очищенную историю и инструмент поиска, очищает ответ и сохраняет историю |
 | `agent/policy.js` | Правила: `evaluateUserMessage()`, `detectUrgent()`, `detectSensitive()`, `sanitizeModelOutput()`, тексты экстренных ответов и отказов, определение опасных и посторонних тем, скрытие личных данных, фильтрация ссылок и телефонов в ответе |
 | `agent/system-prompt.js` | `buildSystemPrompt()`: роль, аудитория 60+, запреты, стиль, правила поиска, JSON-формат и текущая дата |
-| `agent/deepseek.js` | `createDeepSeekModel()`: `POST /chat/completions` с `response_format: json_object`, `thinking: disabled`, `safety_check: high`, `temperature: 0.2`, `stream: false` и встроенным инструментом `deepseek_web_search`; ключ только в заголовке `Authorization` |
+| `agent/deepseek.js` | `createDeepSeekModel()`: `POST /chat/completions` с `response_format: text`, `thinking: disabled`, `safety_check: high`, `temperature: 0.2`, `stream: false` и встроенным инструментом `deepseek_web_search`; ключ только в заголовке `Authorization` |
 | `agent/search.js` | Локальный поисковый адаптер и фильтр официальных результатов (`site:gosuslugi.ru`, только `https://gosuslugi.ru` и поддомены). Используется, только если модели передан отдельный `searchProvider`; в публичном сервере поиск встроенный |
 | `agent/README.md` | Подробности по агенту, контракту модели и проверкам |
 
